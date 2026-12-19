@@ -33,7 +33,7 @@ public class WasmResizableLimits implements StructConverter {
 	public WasmResizableLimits(BinaryReader reader) throws IOException {
 		flags = reader.readNextUnsignedByte();
 		initial = reader.readNext(LEB128Info::unsigned);
-		if (flags == 1) {
+		if ((flags & 1) != 0) {
 			maximum = reader.readNext(LEB128Info::unsigned);
 		}
 	}
